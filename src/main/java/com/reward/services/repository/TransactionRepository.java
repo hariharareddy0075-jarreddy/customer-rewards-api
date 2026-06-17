@@ -8,12 +8,21 @@ import org.springframework.stereotype.Repository;
 
 import com.reward.services.model.CustomerTransaction;
 
+/**
+ * Repository for customer transactions.
+ */
 @Repository
 public interface TransactionRepository extends JpaRepository<CustomerTransaction, Long> {
 
+	/**
+	 * Returns transactions for a customer within a date range.
+	 */
 	List<CustomerTransaction> findByCustomerIdAndTransactionDateBetween(
 			Long customerId, LocalDate startDate, LocalDate endDate);
 
+	/**
+	 * Returns all transactions within a date range.
+	 */
 	List<CustomerTransaction> findByTransactionDateBetween(
 			LocalDate startDate, LocalDate endDate);
 }
